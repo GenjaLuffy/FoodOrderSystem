@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Hungry Burger | Cart</title>
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" type="text/css" href="/css/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
+  <link href="/css/font-awesome.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+  <link href="/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1; /* Fill remaining vertical space */
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      margin-bottom: 1.5rem;
+      font-size: 3rem;
+    }
+
+    .quantity-input {
+      width: 60px;
+      text-align: center;
+    }
+
+    .btn-checkout {
+      background-color: rgb(0, 128, 0);
+      color: white;
+    }
+
+    .btn-checkout:hover {
+      background-color: rgb(68, 192, 58);
+      color: white;
+    }
+
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+
+  <div class="main-content">
+    <div class="hero_area">
+      <div class="bg-box">
+        <img src="/images/hero-bg.jpg" alt="">
+      </div>
+
+      <!-- Header -->
+      <th:block th:insert="Header.html"></th:block>
+    </div>
+
+    <!-- Cart Section -->
+    <section class="cart_section layout_padding py-5">
+      <div class="container">
+        <h2><i class="fa fa-shopping-cart me-2"></i> &nbsp;Your Cart</h2>
+
+        <div class="card p-3 mb-4">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Loop through food items -->
+              <tr th:each="food : ${foods}">
+                <td>
+                  <img th:src="@{'/images/' + ${food.img}}" class="me-2" width="80" alt="Food Image">
+                  <span th:text="${food.name}"></span>
+                </td>
+                <td>Rs. <span th:text="${food.price}"></span></td>
+                <td>
+                  <input type="number" class="form-control quantity-input" value="1" min="1">
+                </td>
+                <td>
+                  Rs. <span th:text="${food.price}"></span>
+                </td>
+                <td>
+                  <form th:action="@{/user/removeItem}" method="post">
+                    <input type="hidden" name="foodId" th:value="${food.id}">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                      <i class="fa fa-trash"></i> Remove
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              <!-- If cart empty -->
+              <tr th:if="${#lists.isEmpty(foods)}">
+                <td colspan="5" class="text-center text-muted">Your cart is empty.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Total and Checkout -->
+          <div class="d-flex justify-content-end mt-3">
+            <h5 class="me-4">
+              Total:
+              <span class="text-success fw-bold">Rs. <span th:text="${cart.totalamount}"></span></span>
+            </h5>
+          </div>
+
+          <div class="d-flex justify-content-end mt-3">
+            <a href="/user/checkout" class="btn btn-checkout">
+              Checkout &nbsp; <i class="fa fa-truck"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <th:block th:insert="Footer.html"></th:block>
+
+  <!-- JS -->
+  <script src="/js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="/js/bootstrap.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+  <script src="/js/custom.js"></script>
+</body>
+</html>
